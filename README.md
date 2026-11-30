@@ -31,4 +31,4 @@
 - [tu vložte odkaz na súbor *.html na svojom githube](https://forms.cloud.microsoft/e/TiCGM93Je2)
 
 # 09 Externý súbor CSS
-- [09_externy_css_zadanie.html]((https://danakozakova.github.io/09_externy_css_zadanie.html)
+- [09_externy_css_zadanie.html](https://danakozakova.github.io/09_externy_css_zadanie.html)
