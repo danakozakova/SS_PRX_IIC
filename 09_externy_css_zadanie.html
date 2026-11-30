@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRX 09 — Zadanie: Externý styl.css a premenné :root</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 20px;
+    line-height: 1.7;
+  }
+
+  nav {
+    background: #1e1b4b;
+    padding: .65rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .5rem;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,.22);
+  }
+  nav .brand {
+    color: #f8fafc;
+    font-weight: 800;
+    font-size: .92rem;
+    margin-right: .5rem;
+  }
+  nav a {
+    color: #c7d2fe;
+    text-decoration: none;
+    padding: .3rem .7rem;
+    border-radius: .375rem;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  nav a:hover { background: #312e81; color: #fff; }
+  nav .tag {
+    margin-left: auto;
+    background: #065f46;
+    color: #d1fae5;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-size: .76rem;
+    font-weight: 700;
+  }
+
+  section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.8rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  section:last-of-type { border-bottom: none; }
+
+  h1 { font-size: 2.15rem; color: #1e1b4b; margin-bottom: .7rem; line-height: 1.25; }
+  h2 { font-size: 1.65rem; color: #1e1b4b; margin-bottom: .9rem; line-height: 1.3; }
+  h3 { font-size: 1.15rem; color: #312e81; margin: 1.25rem 0 .5rem; }
+  p { margin-bottom: .9rem; }
+  ul, ol { margin: .45rem 0 .9rem 1.6rem; }
+  li { margin-bottom: .4rem; }
+
+  code {
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    background: #eef2ff;
+    color: #312e81;
+    padding: .1rem .4rem;
+    border-radius: .3rem;
+    font-size: .9em;
+  }
+
+  .projekt {
+    background: #eef2ff;
+    border: 2px solid #818cf8;
+    border-radius: .85rem;
+    padding: 1.15rem 1.35rem;
+    margin: 1rem 0;
+  }
+  .projekt strong { display: block; color: #1e1b4b; margin-bottom: .25rem; }
+
+  .uloha {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-left: 6px solid #4f46e5;
+    border-radius: .85rem;
+    padding: 1.35rem 1.5rem;
+    margin: 1.1rem 0;
+    box-shadow: 0 2px 8px rgba(15,23,42,.05);
+  }
+  .uloha-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .75rem;
+  }
+  .badge {
+    display: inline-block;
+    background: #4f46e5;
+    color: #fff;
+    padding: .15rem .7rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .uloha-head h2 { margin-bottom: 0; font-size: 1.45rem; }
+
+  .bonus {
+    background: #faf5ff;
+    border: 1px solid #d8b4fe;
+    border-left: 6px solid #9333ea;
+    border-radius: .85rem;
+    padding: 1.35rem 1.5rem;
+    margin: 1.1rem 0;
+  }
+  .bonus .badge { background: #9333ea; }
+
+  .publish {
+    background: #ecfdf5;
+    border: 2px solid #34d399;
+    border-left: 6px solid #059669;
+    border-radius: .85rem;
+    padding: 1.35rem 1.5rem;
+    margin: 1.1rem 0;
+  }
+
+  .subor {
+    display: inline-block;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: .88rem;
+    padding: .25rem .75rem;
+    border-radius: .45rem;
+    margin: .3rem 0 .7rem;
+  }
+
+  .krok-list { list-style: none; margin: .8rem 0 1rem 0; padding: 0; }
+  .krok-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    margin-bottom: .75rem;
+  }
+  .krok-num {
+    flex-shrink: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #312e81;
+    font-weight: 800;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: .15rem;
+  }
+
+  .hotovo {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: .65rem;
+    padding: .9rem 1.15rem;
+    margin-top: 1rem;
+  }
+  .hotovo strong { color: #166534; display: block; margin-bottom: .3rem; }
+  .hotovo ul { margin-bottom: 0; }
+
+  .warn {
+    background: #fef2f2;
+    border-left: 5px solid #dc2626;
+    border-radius: .65rem;
+    padding: .95rem 1.2rem;
+    margin: 1rem 0;
+  }
+  .warn strong { color: #991b1b; display: block; margin-bottom: .2rem; }
+
+  .tip {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    border-radius: .65rem;
+    padding: .95rem 1.2rem;
+    margin: 1rem 0;
+  }
+  .tip strong { color: #1e40af; display: block; margin-bottom: .2rem; }
+
+  .anat {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: .75rem;
+    padding: 1.15rem 1.35rem;
+    margin: .9rem 0;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: .92rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .anat .tg { color: #60a5fa; }
+  .anat .at { color: #fbbf24; }
+  .anat .st { color: #86efac; }
+  .anat .tx { color: #e2e8f0; }
+  .anat .kw { color: #c084fc; }
+  .anat .sel { color: #fbbf24; }
+  .anat .cm { color: #94a3b8; font-style: italic; }
+
+  details {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: .65rem;
+    padding: .75rem 1rem;
+    margin: .9rem 0;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #312e81;
+  }
+  details[open] summary { margin-bottom: .6rem; }
+
+  .cheat {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background: #fff;
+    border-radius: .75rem;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15,23,42,.05);
+  }
+  .cheat th {
+    background: #1e1b4b;
+    color: #fff;
+    text-align: left;
+    padding: .75rem 1rem;
+    font-size: .92rem;
+  }
+  .cheat td {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .cheat tr:last-child td { border-bottom: none; }
+  .cheat tr:nth-child(even) td { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">PRX 09 • Zadanie</span>
+  <a href="#uvod">Úvod</a>
+  <a href="#u1">1. Kópia 09_tema</a>
+  <a href="#u2">2. Externý styl.css</a>
+  <a href="#u3">3. Premenné :root</a>
+  <a href="#u4">4. Bonus: 2. stránka</a>
+  <a href="#odovzdanie">GitHub</a>
+  <a href="#tahak">Ťahák</a>
+  <span class="tag">Píšeme ručne vo VS Code</span>
+</nav>
+
+<section id="uvod">
+  <h1>Téma 09: Externý <code>styl.css</code> a premenné <code>:root</code></h1>
+  <p>Dnes vylepšíme tvoju galériu z minulej hodiny bez toho, aby sme pokazili odovzdanú prácu. Vytiahneme CSS zo značky <code>&lt;style&gt;</code> do vlastného súboru <code>styl.css</code> a uložíme hlavné farby do <code>:root</code> premenných, aby zmena 1 riadka prefarbila celý projekt naraz.</p>
+
+  <div class="projekt">
+    <strong>Ako dnes pracujeme</strong>
+    Celú hodinu píšeme kód <strong>ručne vo VS Code bez AI pomocníka</strong>. Cieľom je rozumieť presne tomu, prečo a ako funguje prepojenie <code>&lt;link&gt;</code> a <code>var(--...)</code>.
+  </div>
+</section>
+
+<section id="u1">
+  <div class="uloha">
+    <div class="uloha-head">
+      <span class="badge">Úloha 1</span>
+      <h2>Dokonči <code>08_tema</code> a sprav bezpečnú kópiu <code>09_tema</code></h2>
+    </div>
+    <p>Skôr než začneš s novým CSS, uisti sa, že máš odovzdanú minulú prácu (<code>08_tema</code>). Nové úpravy robíme v samostatnej kópii priečinka.</p>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">1</span>
+        <div><strong>Ak ešte nemáš odovzdanú Tému 08:</strong> najskôr ju dokonči, nahraj na GitHub a odovzdaj odkaz cez formulár. Až potom pokračuj ďalším krokom.</div>
+      </li>
+      <li>
+        <span class="krok-num">2</span>
+        <div><strong>Skopíruj celý priečinok <code>08_tema</code></strong> vo svojom repozitári a pomenuj kópiu <strong><code>09_tema</code></strong>. Vo vnútri musí ostať aj priečinok <code>obrazky/</code> s obrázkami!</div>
+      </li>
+      <li>
+        <span class="krok-num">3</span>
+        <div>Otvor <code>09_tema/index.html</code> vo VS Code aj v prehliadači a skontroluj, že stránka vyzerá presne tak ako v <code>08_tema</code>.</div>
+      </li>
+    </ul>
+
+    <div class="warn">
+      <strong>Nemeň súbory v <code>08_tema</code>!</strong>
+      Odovzdaný odkaz na Tému 08 musí zostať funkčný v pôvodnom stave. Všetko odteraz upravuješ už len v <code>09_tema/</code>.
+    </div>
+
+    <div class="hotovo">
+      <strong>Hotovo, keď:</strong>
+      <ul>
+        <li>v repozitári vedľa seba existujú priečinky <code>08_tema/</code> aj <code>09_tema/</code>,</li>
+        <li><code>09_tema/index.html</code> sa v prehliadači zobrazuje aj s obrázkami.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u2">
+  <div class="uloha">
+    <div class="uloha-head">
+      <span class="badge">Úloha 2</span>
+      <h2>Presuň CSS do externého súboru <code>styl.css</code></h2>
+    </div>
+    <p>Zbavíme <code>index.html</code> dlhého bloku <code>&lt;style&gt;</code> a prenesieme dizajn do samostatného súboru.</p>
+
+    <span class="subor">📁 09_tema/styl.css + 09_tema/index.html</span>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">1</span>
+        <div>Priamo v priečinku <code>09_tema/</code> vytvor nový súbor s presným názvom <strong><code>styl.css</code></strong> (malými písmenami, bez medzier, s príponou <code>.css</code>).</div>
+      </li>
+      <li>
+        <span class="krok-num">2</span>
+        <div>Otvor <code>09_tema/index.html</code>, označ <strong>všetky CSS pravidlá vnútri</strong> medzi značkami <code>&lt;style&gt;</code> a <code>&lt;/style&gt;</code> (samotné značky <code>&lt;style&gt;</code> a <code>&lt;/style&gt;</code> nekopíruj!), vystrihni ich (<code>Ctrl+X</code>) a vlož do <code>styl.css</code> (<code>Ctrl+V</code>). Súbor <code>styl.css</code> ulož (<code>Ctrl+S</code>).</div>
+      </li>
+      <li>
+        <span class="krok-num">3</span>
+        <div>V <code>09_tema/index.html</code> vymaž prázdne značky <code>&lt;style&gt;&lt;/style&gt;</code> a namiesto nich napíš do <code>&lt;head&gt;</code> značku <code>&lt;link&gt;</code>:</div>
+      </li>
+    </ul>
+
+    <div class="anat"><span class="tg">&lt;head&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">charset=</span><span class="st">"UTF-8"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;title&gt;</span><span class="tx">Názov tvojej galérie</span><span class="tg">&lt;/title&gt;</span>
+    <span class="tg">&lt;link</span> <span class="at">rel=</span><span class="st">"stylesheet"</span> <span class="at">href=</span><span class="st">"styl.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/head&gt;</span></div>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">4</span>
+        <div>Ulož <code>index.html</code> (<code>Ctrl+S</code>) a obnov prehliadač (<code>F5</code>). Stránka musí vyzerať <strong>úplne rovnako</strong> ako predtým — ale kód HTML je teraz čistý a krátky!</div>
+      </li>
+    </ul>
+
+    <details>
+      <summary>Pomoc: Stránka po obnove stratila všetky farby a je len čiernobiela — prečo?</summary>
+      <ol>
+        <li>Skontroluj, či si nezabudol uložiť <strong>oba súbory</strong> (<code>index.html</code> aj <code>styl.css</code> — biela bodka na karte vo VS Code znamená neuložené).</li>
+        <li>Skontroluj presný názov súboru: musí byť <code>styl.css</code> (nie <code>style.css</code> ani <code>styl.css.txt</code>).</li>
+        <li>Skontroluj, či je <code>styl.css</code> v tom istom priečinku <code>09_tema/</code> ako <code>index.html</code>.</li>
+        <li>Otvor <code>styl.css</code> a skontroluj, či na prvom riadku neostala značka <code>&lt;style&gt;</code> — v <code>.css</code> súbore nesmie byť!</li>
+      </ol>
+    </details>
+
+    <div class="hotovo">
+      <strong>Hotovo, keď:</strong>
+      <ul>
+        <li>v <code>09_tema/index.html</code> nie je žiadna značka <code>&lt;style&gt;</code>, iba <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>,</li>
+        <li>v <code>09_tema/styl.css</code> sú všetky CSS pravidlá (bez značiek <code>&lt;style&gt;</code>),</li>
+        <li>galéria vyzerá v prehliadači presne tak ako predtým.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u3">
+  <div class="uloha">
+    <div class="uloha-head">
+      <span class="badge">Úloha 3</span>
+      <h2>Farby na jednom mieste: <code>:root</code> a <code>var()</code></h2>
+    </div>
+    <p>Pozri sa do svojho <code>styl.css</code>. Nájdeš tam tú istú farbu (napr. hlavnú farbu menu a nadpisov) napísanú 2- až 4-krát? Dáme všetky kľúčové farby na jedno miesto — do bloku <code>:root</code> na začiatku <code>styl.css</code>.</p>
+
+    <span class="subor">📁 09_tema/styl.css</span>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">1</span>
+        <div>Na úplný začiatok súboru <code>styl.css</code> dopíš blok <code>:root</code> a vlož doň svoje farby (príklad nižšie vychádza z ukážky <em>Zaujímavé zvieratá</em> — dosaď si tam <strong>svoje vlastné hex farby</strong> z projektu):</div>
+      </li>
+    </ul>
+
+    <div class="anat"><span class="cm">/* Paleta farieb na jednom mieste (upravením tu zmeníš celý web) */</span>
+<span class="sel">:root</span> {
+    <span class="at">--pozadie</span>: <span class="st">#f4f6f8</span>;   <span class="cm">/* pozadie stránky (body) */</span>
+    <span class="at">--povrch</span>:  <span class="st">#ffffff</span>;   <span class="cm">/* pozadie kariet a boxov */</span>
+    <span class="at">--text</span>:    <span class="st">#222222</span>;   <span class="cm">/* farba hlavného textu */</span>
+    <span class="at">--akcent</span>:  <span class="st">#1f3b57</span>;   <span class="cm">/* hlavná výrazná farba (menu, h1, h2) */</span>
+    <span class="at">--ciara</span>:   <span class="st">#d0d7de</span>;   <span class="cm">/* farba rámčekov */</span>
+}</div>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">2</span>
+        <div>Prejdi si pravidlá nižšie v <code>styl.css</code> a nahraď všetky pevné hex farby použitím funkcie <code>var(...)</code>:</div>
+      </li>
+    </ul>
+
+    <div class="anat"><span class="sel">body</span> {
+    background-color: <span class="kw">var(</span><span class="at">--pozadie</span><span class="kw">)</span>;
+    color: <span class="kw">var(</span><span class="at">--text</span><span class="kw">)</span>;
+}
+
+<span class="sel">nav</span> { background-color: <span class="kw">var(</span><span class="at">--akcent</span><span class="kw">)</span>; }
+<span class="sel">a</span> { color: <span class="kw">var(</span><span class="at">--povrch</span><span class="kw">)</span>; }
+<span class="sel">h1</span> { color: <span class="kw">var(</span><span class="at">--akcent</span><span class="kw">)</span>; }
+
+<span class="sel">.karta</span> {
+    background-color: <span class="kw">var(</span><span class="at">--povrch</span><span class="kw">)</span>;
+    border: 1px solid <span class="kw">var(</span><span class="at">--ciara</span><span class="kw">)</span>;
+}
+<span class="sel">h2</span> { color: <span class="kw">var(</span><span class="at">--akcent</span><span class="kw">)</span>; }
+
+<span class="sel">#fakty</span> {
+    background-color: <span class="kw">var(</span><span class="at">--povrch</span><span class="kw">)</span>;
+    border: 1px solid <span class="kw">var(</span><span class="at">--ciara</span><span class="kw">)</span>;
+}</div>
+
+    <div class="tip">
+      <strong>Pripomenutie znakov pred selektorom</strong>
+      Bez znaku = HTML značka (<code>body</code>, <code>nav</code>, <code>a</code>, <code>h1</code>, <code>h2</code>), bodka <code>.</code> = trieda <code>class</code> (<code>.karta</code>), mriežka <code>#</code> = jedinečné <code>id</code> (<code>#galeria</code>, <code>#fakty</code>). Podrobne pozri v sekcii <a href="#tahak">Rýchly ťahák</a> dole.
+    </div>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">3</span>
+        <div><strong>Test „1 riadok = celý web“:</strong> Ulož súbor, pozri stránku, a teraz zmeň v <code>:root</code> <strong>len jediný riadok</strong> <code>--akcent</code> na úplne inú farbu — napríklad lesnú zelenú <code>#1b5e43</code> alebo vínovú <code>#7c2d12</code>. Ulož (<code>Ctrl+S</code>) a obnov prehliadač (<code>F5</code>).</div>
+      </li>
+      <li>
+        <span class="krok-num">4</span>
+        <div>Sleduj, ako sa jedným zásahom prefarbilo menu, hlavný nadpis aj všetky nadpisy kariet naraz! Nakoniec si v <code>:root</code> nastav takú paletu, ktorá sa k tvojej téme hodí najlepšie.</div>
+      </li>
+    </ul>
+
+    <div class="tip">
+      <strong>Kontrola rýchleho hľadania</strong>
+      Stlač v <code>styl.css</code> klávesy <code>Ctrl+F</code> a vyhľadaj znak <code>#</code>. Okrem bloku <code>:root</code> by už v súbore nemali zostať žiadne opakujúce sa farby písané priamo hex kódom.
+    </div>
+
+    <div class="hotovo">
+      <strong>Hotovo, keď:</strong>
+      <ul>
+        <li>na začiatku <code>styl.css</code> máš blok <code>:root</code> s minimálne 4–5 premennými (<code>--pozadie</code>, <code>--povrch</code>, <code>--text</code>, <code>--akcent</code>, prípadne <code>--ciara</code>),</li>
+        <li>ostatné pravidlá v <code>styl.css</code> používajú <code>var(--...)</code>,</li>
+        <li>zmenou jediného riadka <code>--akcent</code> v <code>:root</code> sa okamžite prefarbia viaceré časti stránky naraz.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u4">
+  <div class="bonus">
+    <div class="uloha-head">
+      <span class="badge">Bonus • Úloha 4</span>
+      <h2>Druhá stránka s rovnakým dizajnom (<code>o-stranke.html</code>)</h2>
+    </div>
+    <p>Chceš si overiť najväčšiu silu externého CSS? Vytvor v <code>09_tema/</code> druhú podstránku bez kopírovania jediného riadku štýlov!</p>
+
+    <span class="subor">📁 09_tema/o-stranke.html</span>
+
+    <ul class="krok-list">
+      <li>
+        <span class="krok-num">1</span>
+        <div>Vytvor v <code>09_tema/</code> súbor <code>o-stranke.html</code> so základnou kostrou HTML5 a do <code>&lt;head&gt;</code> vlož ten istý riadok <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>.</div>
+      </li>
+      <li>
+        <span class="krok-num">2</span>
+        <div>Skopíruj do <code>&lt;body&gt;</code> rovnaké <code>&lt;nav&gt;</code> menu a pridaj krátky nadpis <code>&lt;h1&gt;</code> + odsek <code>&lt;p&gt;</code>, prečo si si vybral svoju tému galérie.</div>
+      </li>
+      <li>
+        <span class="krok-num">3</span>
+        <div>V oboch súboroch (<code>index.html</code> aj <code>o-stranke.html</code>) uprav odkazy v <code>&lt;nav&gt;</code>, aby si sa vedel preklikávať medzi <code>href="index.html"</code> a <code>href="o-stranke.html"</code>.</div>
+      </li>
+    </ul>
+
+    <div class="hotovo">
+      <strong>Hotovo, keď:</strong>
+      <ul>
+        <li>po kliknutí v menu sa prepínaš medzi <code>index.html</code> a <code>o-stranke.html</code>,</li>
+        <li>obe stránky majú rovnaké farby, písmo aj menu — z jediného súboru <code>styl.css</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="odovzdanie">
+  <div class="publish">
+    <h2>Nahranie na GitHub a kontrola cache</h2>
+    <p>Keď máš všetko hotové a vyskúšané lokálne, zverejni svoju novú verziu <code>09_tema/</code> na GitHub Pages:</p>
+    <ol>
+      <li>Vo VS Code v záložke <strong>Source Control</strong> (alebo cez terminál) sprav commit a <strong>Sync / Push</strong> zmien na GitHub.</li>
+      <li>Počkaj cca 1 minútu a otvor svoju adresu na GitHub Pages s koncovkou <code>/09_tema/</code>.</li>
+      <li>Ak nevidíš nové farby zo <code>styl.css</code>, stlač v prehliadači <strong><code>Ctrl + F5</code></strong> (tvrdé obnovenie bez starej cache).</li>
+    </ol>
+  </div>
+</section>
+
+<section id="tahak">
+  <h2>Rýchly ťahák</h2>
+
+  <h3>1. Kedy <code>#</code>, kedy <code>.</code> a kedy bez znaku?</h3>
+  <table class="cheat">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Zápis v CSS</th>
+        <th style="width: 18%;">Znak vpredu</th>
+        <th>Kedy ho použiješ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>body</code>, <code>nav</code>, <code>h1</code>, <code>h2</code>, <code>a</code></td>
+        <td><strong>bez znaku</strong></td>
+        <td>pre všetky HTML <strong>značky (tagy)</strong> rovnakého druhu (napr. všetky <code>&lt;h2&gt;</code>)</td>
+      </tr>
+      <tr>
+        <td><code>.karta</code></td>
+        <td><strong>bodka <code>.</code></strong></td>
+        <td>pre skupinu prvkov, ktoré majú <code>class="karta"</code> (napr. 6 kariet)</td>
+      </tr>
+      <tr>
+        <td><code>#galeria</code>, <code>#fakty</code></td>
+        <td><strong>mriežka <code>#</code></strong></td>
+        <td>pre jeden konkrétny prvok s <code>id="..."</code> (jedináčik na stránke)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <strong>Pozor na dve rôzne <code>#</code></strong>
+    Pred menom pravidla (<code>#fakty { ... }</code>) znamená <code>#</code> <strong>ID selektor</strong>; za dvojbodkou vo farbe (<code>#1f3b57</code>) znamená <code>#</code> <strong>hex kód farby</strong>.
+  </div>
+
+  <h3>2. Externý CSS a premenné <code>:root</code></h3>
+  <table class="cheat">
+    <thead>
+      <tr>
+        <th style="width: 36%;">Zápis</th>
+        <th>Význam</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>&lt;link rel="stylesheet" href="styl.css"&gt;</code></td>
+        <td>V <code>&lt;head&gt;</code> pripojí externý CSS súbor.</td>
+      </tr>
+      <tr>
+        <td><code>:root { --akcent: #1f3b57; }</code></td>
+        <td>Vytvorí premennú farby na začiatku <code>styl.css</code>.</td>
+      </tr>
+      <tr>
+        <td><code>color: var(--akcent);</code></td>
+        <td>Použije hodnotu uloženej premennej.</td>
+      </tr>
+      <tr>
+        <td><code>-akcent</code> alebo <code>var(akcent)</code></td>
+        <td><strong>Chyba!</strong> Vždy musia byť dve pomlčky: <code>--akcent</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Ctrl + F5</code></td>
+        <td>Načíta stránku aj <code>styl.css</code> nanovo zo servera.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>
