@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRX | 10_04 — Zadanie: SEO, GitHub Pages a obhajoba CSS</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 18px; line-height: 1.7; }
+
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .35rem; padding: .6rem 1.8rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .6rem; font-size: .92rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .28rem .8rem; border-radius: .3rem; }
+nav a:hover { background: #312e81; color: white; }
+
+section { max-width: 920px; margin: 0 auto; padding: 2.4rem 1.8rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+
+h1 { font-size: 2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h2 { font-size: 1.5rem; color: #312e81; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e0e7ff; }
+p { margin-bottom: .8rem; }
+ul, ol { margin: .4rem 0 .9rem 1.5rem; }
+li { margin-bottom: .45rem; }
+
+code { background: #e0e7ff; color: #3730a3; padding: .12rem .42rem; border-radius: .28rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+kbd { background: #1e293b; color: white; padding: .12rem .45rem; border-radius: .28rem; font-size: .84em; font-family: 'Cascadia Code', monospace; }
+
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha { background: white; border: 1px solid #cbd5e1; border-left: 5px solid #4f46e5; border-radius: .6rem; padding: 1.15rem 1.4rem; margin: 1.1rem 0; }
+
+.check { list-style: none; margin-left: 0; }
+.check li::before { content: "☐ "; color: #4f46e5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>PRX · II.C · 10_04 · Žiacky list</strong>
+  <a href="#k1">1. SEO &amp; Prístupnosť</a>
+  <a href="#k2">2. Kontrola styl.css</a>
+  <a href="#k3">3. README + GitHub Pages</a>
+  <a href="#k4">4. Obhajoba CSS</a>
+</nav>
+
+<section id="uvod">
+  <h1>Fáza 2C (10_04): SEO, kontrola kódu, GitHub Pages a obhajoba CSS</h1>
+  <p>Finále tvojho 2. projektu! Dnes dotiahneš detaily SEO a prístupnosti, zverejníš stránku na GitHub Pages a obhájiš svoj CSS kód.</p>
+</section>
+
+<section id="k1">
+  <h2>Krok 1 — SEO a prístupnosť v <code>index.html</code></h2>
+  <div class="uloha">
+    <ul class="check">
+      <li><code>&lt;html lang="sk"&gt;</code>, výstižný <code>&lt;title&gt;</code> a <code>&lt;meta name="description" content="..."&gt;</code> (1–2 slovenské vety).</li>
+      <li>Všetky obrázky majú zmysluplný slovenský <code>alt="..."</code>, popisné názvy súborov (bez medzier a diakritiky) a <code>loading="lazy"</code> (okrem hlavného Hero obrázka).</li>
+      <li>V <code>styl.css</code> existuje viditeľný <code>:focus-visible</code> štýl na odkazy a tlačidlá — otestuj preklikaním cez <kbd>Tab</kbd>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="k2">
+  <h2>Krok 2 — Finálna kontrola <code>styl.css</code> a <code>AI-DENNIK.md</code></h2>
+  <div class="uloha">
+    <ol>
+      <li>Prejdi <code>index.html</code> a over, že v ňom nie sú žiadne inline <code>style="..."</code> ani cudzie frameworky.</li>
+      <li>V <code>styl.css</code> skontroluj, že farby používajú <code>var(--...)</code> z <code>:root</code> a na šírkach <code>375 / 768 / 1280 px</code> nič nepreteká.</li>
+      <li>Dopíš do <code>AI-DENNIK.md</code> záverečný záznam z dnešnej kontroly kvality.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="k3">
+  <h2>Krok 3 — <code>README.md</code> a zverejnenie na GitHub Pages</h2>
+  <div class="uloha">
+    <ol>
+      <li>V koreni projektu vytvor krátky <code>README.md</code> (názov projektu, čo web robí, živý odkaz na GitHub Pages).</li>
+      <li>Nahraj celý projekt do svojho verejného repozitára na GitHube (cez Git alebo webové <em>Add file → Upload files</em>): <code>index.html</code>, <code>styl.css</code>, <code>img/</code>, <code>README.md</code>, <code>ZADANIE.md</code>, <code>DESIGN.md</code>, <code>AGENTS.md</code>, <code>AI-DENNIK.md</code>.</li>
+      <li>Zapni <em>Settings → Pages → Branch: <code>main</code> / <code>(root)</code> → Save</em> a otestuj živú URL <code>https://tvoje-meno.github.io/nazov-repozitara/</code> na PC aj na mobile.</li>
+    </ol>
+  </div>
+  <div class="warn">
+    <strong>Nenačítava sa <code>styl.css</code> alebo obrázky na GitHub Pages?</strong> Over presnú veľkosť písmen v názvoch súborov a relatívne cesty (bez úvodného lomítka <code>/</code>).
+  </div>
+</section>
+
+<section id="k4">
+  <h2>Krok 4 — Priprav sa na ústnu obhajobu kódu</h2>
+  <p>Odošli živú URL učiteľke podľa pokynu a priprav si v editore ukázať a vlastnými slovami vysvetliť:</p>
+  <ul class="check">
+    <li>Svoj blok <code>:root</code> v <code>styl.css</code> a použitie <code>var(--...)</code> (aj pri SVG logu).</li>
+    <li>Jeden <strong>Flexbox alebo Grid</strong> layout v tvojom <code>styl.css</code>.</li>
+    <li>Jednu <strong><code>@media</code> query</strong> a čo mení na mobile.</li>
+    <li>Jednu reálnu chybu AI z <code>AI-DENNIK.md</code> a ako si ju opravil.</li>
+  </ul>
+</section>
+
+</body>
+</html>

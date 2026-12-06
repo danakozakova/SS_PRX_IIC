@@ -8,3 +8,7 @@
 06_div_zadanie.html
 07_css_zadanie.html
 09_externy_css_zadanie.html
+10_01_znacka_design_root_zadanie.html
+10_02_agents_hlavicka_hero_zadanie.html
+10_03_sekcie_responzivita_dennik_zadanie.html
+10_04_seo_github_obhajoba_zadanie.html
