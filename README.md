@@ -32,3 +32,9 @@
 
 # 09 Externý súbor CSS
 - [09_externy_css_zadanie.html](https://danakozakova.github.io/SS_PRX_IIC/09_externy_css_zadanie.html)
+
+# 10 
+- [10_01_rozbor_zadanie_positioning_zadanie.html](https://danakozakova.github.io/SS_PRX_IIC/10_01_rozbor_zadanie_positioning_zadanie.html)
+- [10_01_rozbor_zadanie_positioning_zadanie.html](https://danakozakova.github.io/SS_PRX_IIC/10_01_rozbor_zadanie_positioning_zadanie.html)
+- [10_01_rozbor_zadanie_positioning_zadanie.html](https://danakozakova.github.io/SS_PRX_IIC/10_01_rozbor_zadanie_positioning_zadanie.html)
+ 
