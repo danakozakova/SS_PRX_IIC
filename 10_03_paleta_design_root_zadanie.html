@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRX | 10_03 — Zadanie: Paleta, Google Fonts, DESIGN.md a :root</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 18px; line-height: 1.7; }
+
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .35rem; padding: .6rem 1.8rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .6rem; font-size: .92rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .28rem .8rem; border-radius: .3rem; }
+nav a:hover { background: #312e81; color: white; }
+
+section { max-width: 920px; margin: 0 auto; padding: 2.4rem 1.8rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+
+h1 { font-size: 2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h2 { font-size: 1.5rem; color: #312e81; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e0e7ff; }
+h3 { font-size: 1.12rem; color: #4338ca; margin: 1.2rem 0 .45rem; }
+p { margin-bottom: .8rem; }
+ul, ol { margin: .4rem 0 .9rem 1.5rem; }
+li { margin-bottom: .45rem; }
+
+code { background: #e0e7ff; color: #3730a3; padding: .12rem .42rem; border-radius: .28rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre { background: #0f172a; color: #e2e8f0; padding: 1.15rem 1.35rem; border-radius: .65rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .86rem; overflow-x: auto; margin: .8rem 0 1.2rem; line-height: 1.6; white-space: pre-wrap; }
+kbd { background: #1e293b; color: white; padding: .12rem .45rem; border-radius: .28rem; font-size: .84em; font-family: 'Cascadia Code', monospace; }
+
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.tip { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha { background: white; border: 1px solid #cbd5e1; border-left: 5px solid #4f46e5; border-radius: .6rem; padding: 1.15rem 1.4rem; margin: 1.1rem 0; }
+
+.check { list-style: none; margin-left: 0; }
+.check li::before { content: "☐ "; color: #4f46e5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>PRX · II.C · 10_03 · Žiacky list</strong>
+  <a href="#k1">1. Paleta &amp; Kontrast</a>
+  <a href="#k2">2. Google Fonts</a>
+  <a href="#k3">3. YAML &amp; DESIGN.md</a>
+  <a href="#k4">4. :root &amp; Vizitka</a>
+  <a href="#kontrola">Kontrola</a>
+</nav>
+
+<section id="uvod">
+  <h1>Blok 10_03: Paleta farieb, Google Fonts, <code>DESIGN.md</code> a <code>:root</code></h1>
+  <p>Dnes dotiahneš vizuálnu identitu svojho 2. projektu: na základe <code>positioning.md</code> (<code>10_01</code>) a SVG loga (<code>10_02</code>) vyladíš farebnú paletu podľa pravidla 60–30–10, vyberieš slovenské Google Fonts, vytvoríš oficiálny <code>DESIGN.md</code> a manuálne postavíš <strong>vizitku svojej značky</strong> v čistom <code>styl.css</code> s <code>:root</code>.</p>
+</section>
+
+<section id="k1">
+  <h2>Krok 1 — Zostav paletu (60–30–10) a over kontrast vo WebAIM</h2>
+  <div class="uloha">
+    <ol>
+      <li>Odvoď zo svojho <code>positioning.md</code> a loga paletu 8 rolí (môžeš nechať AI navrhnúť 2–3 palety na inšpiráciu, ale finálny výber a kontrola je tvoja):
+        <ul>
+          <li><strong>60 % pozadie:</strong> <code>neutral</code> (hlavné pozadie),</li>
+          <li><strong>30 % plochy a text:</strong> <code>surface</code> (karty), <code>ink</code> (hlavný text), <code>muted</code> (doplnkový text), <code>line</code> (tenká čiara),</li>
+          <li><strong>10 % akcent:</strong> <code>primary</code> (hlavné tlačidlo/logo), <code>primary-hover</code> (odtieň pri prejdení myšou), <code>on-primary</code> (text na tlačidle).</li>
+        </ul>
+      </li>
+      <li>Otvor <strong>webaim.org/resources/contrastchecker</strong> a over, že oba páry majú kontrast aspoň <strong>4,5 : 1</strong> (WCAG AA):
+        <ul>
+          <li><code>ink</code> na <code>neutral</code> (aj <code>ink</code> na <code>surface</code>),</li>
+          <li><code>on-primary</code> na <code>primary</code>.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="k2">
+  <h2>Krok 2 — Vyber max. 2 Google Fonts a otestuj SK diakritiku</h2>
+  <div class="uloha">
+    <ol>
+      <li>Na <strong>fonts.google.com</strong> vyber 1 výraznejšie písmo na nadpisy a 1 pokojné písmo na text.</li>
+      <li>Do poľa <em>Type something</em> vlož vetu a skontroluj každé písmeno s diakritikou:
+        <pre>Ľubomír, šéfkuchár z Oravy, žiada rýchlu opravu kôlne (ľščťžýáíéúäô).</pre>
+      </li>
+      <li>Skopíruj <code>&lt;link&gt;</code> tag z Google Fonts pre vybrané 2 písma do <code>&lt;head&gt;</code> svojho <code>index.html</code>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="k3">
+  <h2>Krok 3 — Vyskúšaj YAML od nuly a doplň <code>DESIGN.md</code></h2>
+  <div class="uloha">
+    <ol>
+      <li><strong>Najprv malý test od nuly:</strong> Vytvor prázdny súbor <code>DESIGN.md</code> a <strong>manuálne od nuly</strong> napíš krátku YAML hlavičku (<code>---</code>, <code>name</code>, <code>description</code> a blok <code>colors</code> s prvými 2 farbami). Daj pozor na <strong>2 medzery</strong> pri odsadení a <strong>úvodzovky <code>"#..."</code></strong> okolo HEX kódu (vyskúšaj si vo VS Code, ako sa zafarbí riadok, keď úvodzovky vynecháš — YAML vezme <code>#</code> ako komentár!).</li>
+      <li><strong>Celá štruktúra podľa Google štandardu (<a href="https://github.com/google-labs-code/design.md" target="_blank"><code>google-labs-code/design.md</code></a>):</strong> Pokojne si skopíruj prázdnu kostru nižšie a <strong>doplň všetky prázdne miesta vlastnými hodnotami</strong> zo svojho <code>positioning.md</code>, palety a Google Fonts.</li>
+      <li>Skontroluj formátovanie náhľadom vo VS Code (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>).</li>
+    </ol>
+  </div>
+
+  <h3>Prázdna kostra <code>DESIGN.md</code> na skopírovanie a doplnenie</h3>
+  <pre>---
+name: ""
+description: ""
+
+colors:
+  primary: "#"
+  primary-hover: "#"
+  on-primary: "#"
+  ink: "#"
+  muted: "#"
+  neutral: "#"
+  surface: "#"
+  line: "#"
+
+typography:
+  h1:
+    fontFamily: ""
+    fontSize: 2.5rem
+    fontWeight: 700
+  body-md:
+    fontFamily: ""
+    fontSize: 1rem
+    lineHeight: 1.6
+
+rounded:
+  sm: 4px
+  md: 8px
+
+spacing:
+  sm: 8px
+  md: 16px
+
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+    padding: 12px
+  card-surface:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+---
+
+## Overview
+- **Positioning a 3 slová charakteru:** (prevezmi z positioning.md)
+- **Svetlá alebo tmavá téma a prečo:**
+- **Logo:** inline SVG s `currentColor` — (krátky opis symbolu)
+
+## Colors
+- Pravidlo 60–30–10: `primary` len na hlavné CTA, odkazy a drobné detaily.
+- Kontrast `ink` / `neutral` a `on-primary` / `primary`: overené vo WebAIM (≥ 4,5 : 1).
+
+## Typography
+- Nadpisy: (názov fontu) · Bežný text: (názov fontu) — overená SK diakritika.
+
+## Layout
+- Max. šírka obsahu `1180px`, na mobile (375 px) bez horizontálneho posuvníka.
+- Na jednej obrazovke je 1 hlavné CTA tlačidlo.
+
+## Components
+- `button-primary` používa `{colors.primary}` s textom `{colors.on-primary}`.
+- `card-surface` používa `{colors.surface}`, text `{colors.ink}` a jemný okraj `{colors.line}`.
+
+## Do's and Don'ts
+- **DO:**
+- **DON'T:** (aspoň 3 konkrétne zákazy proti AI slopu a farbám mimo palety)</pre>
+</section>
+
+<section id="k4">
+  <h2>Krok 4 — Manuálny prepis do <code>:root</code> v <code>styl.css</code> + Vizitka značky</h2>
+  <div class="uloha">
+    <ol>
+      <li>Vytvor externý súbor <code>styl.css</code> a pripoj ho do <code>index.html</code> cez <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>.</li>
+      <li>Na vrch <code>styl.css</code> <strong>manuálne napíš blok <code>:root</code></strong> so všetkými farbami a oboma fontami z <code>DESIGN.md</code>.</li>
+      <li>V <code>index.html</code> manuálne vytvor prehľadnú <strong>vizitku svojej značky</strong>, ktorá zobrazí:
+        <ul>
+          <li>tvoje SVG logo z <code>10_02</code> zafarbené cez <code>color: var(--primary);</code> + názov značky v nadpisovom fonte,</li>
+          <li>ukážku farebných vzoriek (<code>neutral</code>, <code>surface</code>, <code>ink</code>, <code>primary</code>),</li>
+          <li>ukážkový nadpis <code>&lt;h1&gt;</code>, odsek so slovenskou diakritikou a 1 hlavné tlačidlo (<code>.btn-primary</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Živý test <code>:root</code>:</strong> Zmeň na skúšku 1 HEX kód <code>--primary</code> v <code>:root</code>, ulož a obnov prehliadač — musí sa naraz prefarbiť SVG logo aj tlačidlo! (Potom vráť svoju farbu.)</li>
+    </ol>
+  </div>
+</section>
+
+<section id="kontrola">
+  <h2>Kontrolný zoznam na koniec 10_03</h2>
+  <ul class="check">
+    <li>Mám overený kontrast ≥ 4,5 : 1 vo WebAIM a max. 2 Google Fonts so SK diakritikou.</li>
+    <li>Vyskúšal som napísať YAML hlavičku od nuly a mám kompletne doplnený <code>DESIGN.md</code> podľa <code>google-labs-code/design.md</code>.</li>
+    <li>V <code>styl.css</code> mám manuálne napísaný blok <code>:root</code> a zmena <code>--primary</code> naraz prefarbí SVG logo aj tlačidlo.</li>
+    <li>Mám hotovú vizitku značky v <code>index.html</code> + <code>styl.css</code> pripravenú na ďalšie témy CSS!</li>
+  </ul>
+</section>
+
+</body>
+</html>

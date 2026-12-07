@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRX | 10_01 — Zadanie: Rozbor, ZADANIE.md, prieskum konkurencie a positioning</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 18px; line-height: 1.7; }
+
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .35rem; padding: .6rem 1.8rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .6rem; font-size: .92rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .28rem .8rem; border-radius: .3rem; }
+nav a:hover { background: #312e81; color: white; }
+
+section { max-width: 920px; margin: 0 auto; padding: 2.4rem 1.8rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+
+h1 { font-size: 2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h2 { font-size: 1.5rem; color: #312e81; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e0e7ff; }
+h3 { font-size: 1.12rem; color: #4338ca; margin: 1.2rem 0 .45rem; }
+p { margin-bottom: .8rem; }
+ul, ol { margin: .4rem 0 .9rem 1.5rem; }
+li { margin-bottom: .45rem; }
+
+code { background: #e0e7ff; color: #3730a3; padding: .12rem .42rem; border-radius: .28rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+kbd { background: #1e293b; color: white; padding: .12rem .45rem; border-radius: .28rem; font-size: .84em; font-family: 'Cascadia Code', monospace; }
+
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.tip { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha { background: white; border: 1px solid #cbd5e1; border-left: 5px solid #4f46e5; border-radius: .6rem; padding: 1.15rem 1.4rem; margin: 1.1rem 0; }
+
+table { width: 100%; border-collapse: collapse; margin: .9rem 0; font-size: .92rem; background: white; }
+th { background: #312e81; color: white; padding: .6rem .9rem; text-align: left; }
+td { padding: .55rem .9rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+
+.check { list-style: none; margin-left: 0; }
+.check li::before { content: "☐ "; color: #4f46e5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>PRX · II.C · 10_01 · Žiacky list</strong>
+  <a href="#k1">1. ZADANIE.md</a>
+  <a href="#k2">2. Prieskum &amp; Positioning</a>
+  <a href="#k3">3. positioning.md</a>
+  <a href="#kontrola">Kontrola</a>
+</nav>
+
+<section id="uvod">
+  <h1>Blok 10_01: Zámer projektu, prieskum konkurencie a positioning</h1>
+  <p>Pripravujeme základ pre tvoj <strong>2. vlastný projekt</strong>. Po rozbore reálnych webov (<code>CarFresh</code> a <code>glidemdt.pages.dev</code>) si dnes manuálne pripravíš zadanie, preskúmaš konkurenciu a určíš jasný <strong>positioning</strong> svojej značky. Všetky <code>.md</code> súbory píšeme <strong>manuálne od nuly vo VS Code</strong>.</p>
+  <div class="warn">
+    <strong>Pravidlo dnešnej hodiny:</strong> AI dnes <strong>negeneruje žiaden HTML, CSS ani SVG kód</strong> — slúži ti výlučne ako kritik zadania a výskumný partner pre prieskum konkurencie.
+  </div>
+</section>
+
+<section id="k1">
+  <h2>Krok 1 — Založ priečinok 2. projektu a manuálne napíš <code>ZADANIE.md</code></h2>
+  <div class="uloha">
+    <ol>
+      <li>Vytvor nový priečinok bez medzier a diakritiky (napr. <code>moj-projekt-web</code>) a otvor ho vo <strong>VS Code</strong>.</li>
+      <li>Vytvor prázdny súbor <code>ZADANIE.md</code> a manuálne pomocou Markdown značiek (<code>#</code>, <code>##</code>, <code>-</code>, <code>**tučné**</code>, <code>`kód`</code>) napíš 6 častí:
+        <ul>
+          <li>Názov projektu a <strong>Účel</strong> (1–2 vety),</li>
+          <li><strong>Hlavný návštevník a 1 hlavná akcia (CTA)</strong>,</li>
+          <li><strong>3 používateľské príbehy</strong> (<em>„Ako [kto] chcem [čo], aby som [prečo].“</em>),</li>
+          <li><strong>Zoznam sekcií zhora nadol</strong> (Hlavička, Hero, Hlavný obsah/Služby, Dôvera/Ukážky, Kontakt + Päta),</li>
+          <li><strong>Čo v 1. verzii NEBUDE</strong> (žiadne prihlasovanie, online platba ani falošné recenzie),</li>
+          <li><strong>Inšpirácia</strong> (1 web, čo sa ti páči a prečo, a 1 vec, ktorú nechceš).</li>
+        </ul>
+      </li>
+      <li>Over náhľad (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>), otvor priečinok v Antigravity a požiadaj AI o <strong>kritiku zadania</strong> (dopíš: <em>„Zatiaľ nevytváraj žiaden HTML ani CSS kód.“</em>). Zmysluplné pripomienky <strong>manuálne</strong> dopíš do <code>ZADANIE.md</code>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="k2">
+  <h2>Krok 2 — Seriózny prieskum konkurencie a 2–3 positioningy</h2>
+  <div class="info">
+    <strong>Positioning</strong> = aké jedno jasné miesto si tvoj projekt zaberie v hlave návštevníka oproti ostatným. Ak si ho neurčíš, AI vyrobí „priemer všetkých webov v tom odbore“ — teda presne ten <strong>AI slop</strong>.
+  </div>
+
+  <h3>Zostav jeden premyslený prompt pre Antigravity</h3>
+  <div class="uloha">
+    <table>
+      <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
+      <tr>
+        <td><strong>1. Prieskum 5–10 konkurentov</strong></td>
+        <td>Odkáž AI na tvoj <code>ZADANIE.md</code> a požiadaj ju preskúmať <strong>5 až 10 podobných webov/služieb</strong>: komu predávajú, aký štýl, farby a sľuby používajú, <strong>čo robia všetci rovnako</strong> a kde je voľné miesto na odlíšenie.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Návrh 2–3 odlišných positioningov</strong></td>
+        <td>Požiadaj o <strong>2–3 výrazne odlišné smery</strong> (pre koho presne, proti čomu sa vyhraniť, hlavný sľub 1 vetou, <strong>3 slová charakteru</strong>).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Dialóg bez kódu</strong></td>
+        <td>Výslovne napíš: <em>„Zatiaľ nevytváraj žiaden HTML, CSS ani logo. Najprv si prejdeme prieskum a navrhnuté smery a spoločne doladíme 1 positioning, ktorý si vyberiem.“</em></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section id="k3">
+  <h2>Krok 3 — Manuálne zapíš <code>positioning.md</code> vo VS Code</h2>
+  <div class="uloha">
+    <p>Keď si si s AI vybral a doladil <strong>jeden positioning</strong>, vytvor vo VS Code prázdny súbor <strong><code>positioning.md</code></strong> a <strong>vlastnými slovami a stručne</strong> (nekopíruj dlhý sloh od AI) doň zapíš:</p>
+    <ul>
+      <li><code># Positioning — Názov môjho projektu</code></li>
+      <li><code>## Čo robí konkurencia rovnako</code> (2–3 konkrétne odrážky z tvojho prieskumu — aké štýly, sľuby alebo chyby opakujú)</li>
+      <li><code>## Môj positioning</code>:
+        <ul>
+          <li><strong>Pre koho presne</strong> (konkrétny človek + situácia),</li>
+          <li><strong>Proti čomu sa vyhradzujem</strong> (koho/čo vedome vylučujem),</li>
+          <li><strong>Hlavný sľub jednou vetou</strong> (konkrétny a overiteľný),</li>
+          <li><strong>3 slová charakteru</strong> (tón značky — napr. <code>precízny · priamy · lokálny</code>).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip">
+    <strong>Kontrolný test:</strong> Prečítaj si svoj hlavný sľub nahlas. Dala by sa tá istá veta nalepiť na web úplne inej firmy a stále by sedela? Ak áno, je príliš všeobecná — prepíš ju konkrétnejšie!
+  </div>
+</section>
+
+<section id="kontrola">
+  <h2>Kontrolný zoznam na koniec 10_01</h2>
+  <ul class="check">
+    <li>Mám priečinok 2. projektu bez medzier a diakritiky.</li>
+    <li>Mám manuálne napísané <code>ZADANIE.md</code> a <code>positioning.md</code> (overené cez <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>).</li>
+    <li>Viem povedať aspoň 2 konkrétne veci, ktoré robí konkurencia rovnako a ako sa od nej odlíšim.</li>
+    <li>Môj positioning prejde testom zameniteľnosti a má jasné <strong>3 slová charakteru</strong> (pripravené na SVG logo v <code>10_02</code>).</li>
+  </ul>
+</section>
+
+</body>
+</html>

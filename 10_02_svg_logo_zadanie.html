@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRX | 10_02 — Zadanie: Vlastné vektorové inline SVG logo</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 18px; line-height: 1.7; }
+
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .35rem; padding: .6rem 1.8rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .6rem; font-size: .92rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .28rem .8rem; border-radius: .3rem; }
+nav a:hover { background: #312e81; color: white; }
+
+section { max-width: 920px; margin: 0 auto; padding: 2.4rem 1.8rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+
+h1 { font-size: 2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h2 { font-size: 1.5rem; color: #312e81; margin-bottom: 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e0e7ff; }
+h3 { font-size: 1.12rem; color: #4338ca; margin: 1.2rem 0 .45rem; }
+p { margin-bottom: .8rem; }
+ul, ol { margin: .4rem 0 .9rem 1.5rem; }
+li { margin-bottom: .45rem; }
+
+code { background: #e0e7ff; color: #3730a3; padding: .12rem .42rem; border-radius: .28rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre { background: #0f172a; color: #7dd3fc; padding: 1.1rem 1.35rem; border-radius: .65rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .88rem; overflow-x: auto; margin: .8rem 0 1.2rem; line-height: 1.6; white-space: pre-wrap; }
+
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.tip { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.35rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha { background: white; border: 1px solid #cbd5e1; border-left: 5px solid #4f46e5; border-radius: .6rem; padding: 1.15rem 1.4rem; margin: 1.1rem 0; }
+
+table { width: 100%; border-collapse: collapse; margin: .9rem 0; font-size: .92rem; background: white; }
+th { background: #312e81; color: white; padding: .6rem .9rem; text-align: left; }
+td { padding: .55rem .9rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+
+.check { list-style: none; margin-left: 0; }
+.check li::before { content: "☐ "; color: #4f46e5; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>PRX · II.C · 10_02 · Žiacky list</strong>
+  <a href="#k1">1. Koncepty loga</a>
+  <a href="#k2">2. Čisté SVG</a>
+  <a href="#k3">3. Test &amp; 2 úpravy</a>
+  <a href="#kontrola">Kontrola</a>
+</nav>
+
+<section id="uvod">
+  <h1>Blok 10_02: Vlastné vektorové inline <code>&lt;svg&gt;</code> logo</h1>
+  <p>Nadväzujeme priamo na tvoj <code>positioning.md</code> z <code>10_01</code>. Dnes svoje <strong>3 slová charakteru</strong> premeníš na čistý geometrický znak v inline <code>&lt;svg&gt;</code>, ktorý sa prispôsobí svetlému aj tmavému pozadiu.</p>
+  <div class="warn">
+    <strong>Pravidlo dnešnej hodiny:</strong> AI dnes <strong>negeneruje layout celej stránky</strong> — iteruješ s ňou len nad konceptmi a čistým SVG kódom tvojho loga.
+  </div>
+</section>
+
+<section id="k1">
+  <h2>Krok 1 — Zostav prompt pre Antigravity na 2–3 smery loga</h2>
+  <div class="uloha">
+    <table>
+      <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
+      <tr>
+        <td><strong>1. Odkaz na <code>positioning.md</code></strong></td>
+        <td>Požiadaj AI prečítať <code>ZADANIE.md</code> a <code>positioning.md</code> a na základe tvojich <strong>3 slov charakteru</strong> navrhnúť <strong>2–3 odlišné koncepty</strong> jednoduchého geometrického loga (žiadne klišé, štetce, neónová žiara ani zložité ilustrácie).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Technické hranice SVG</strong></td>
+        <td>Skutočné vektorové krivky (<code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>&lt;line&gt;</code>, <code>&lt;path&gt;</code>), inline <code>&lt;svg viewBox="0 0 32 32"&gt;</code>, <strong>max. ~15–20 riadkov</strong>, bez pozadia, farba <strong>iba cez <code>currentColor</code></strong>, žiadny <code>&lt;text&gt;</code>, žiadna bitmapa, atribút <code>aria-hidden="true"</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Iterácia + vysvetlenie</strong></td>
+        <td>Negeneruj finálne logo hneď naslepo — najprv popíš 2–3 smery. Až keď si 1 vyberiem, vygeneruj jeho SVG kód a <strong>vysvetli po jednotlivých tvaroch</strong>, čo ktorý riadok kreslí.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section id="k2">
+  <h2>Krok 2 — Over čistotu vygenerovaného SVG kódu</h2>
+  <div class="uloha">
+    <p>Skôr než logo použiješ, skontroluj priamo v kóde tieto 4 veci:</p>
+    <ul>
+      <li>Má <code>viewBox="0 0 32 32"</code> a zhruba <strong>10–20 riadkov</strong>?</li>
+      <li>Používa na farbu <strong><code>currentColor</code></strong> (a nikde nemá zabudnutý pevný HEX kód typu <code>stroke="#000"</code> alebo <code>fill="#111"</code>)?</li>
+      <li>Neobsahuje <code>&lt;image&gt;</code>, <code>base64</code> ani <code>&lt;text&gt;</code>?</li>
+      <li>Rozumieš každému tvaru (<code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>&lt;path&gt;</code>…), ktorý v ňom je?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="k3">
+  <h2>Krok 3 — Otestuj logo na svetlom aj tmavom podklade a urob 2 manuálne úpravy</h2>
+  <div class="uloha">
+    <ol>
+      <li>Vo svojom projektovom priečinku vytvor jednoduchý testovací <code>index.html</code> (môžeš použiť kostru nižšie) a vlož doň svoje <code>&lt;svg&gt;...&lt;/svg&gt;</code> <strong>dvakrát</strong>: do svetlého boxu (tmavý text) aj do tmavého boxu (biely text).</li>
+      <li>Vyskúšaj logo aj v malej veľkosti <code>width="24" height="24"</code> — je stále jasné a čitateľné?</li>
+      <li>Urob priamo v SVG kóde <strong>aspoň 2 vlastné manuálne úpravy</strong> (napr. zmeň <code>stroke-width</code>, zaoblenie <code>rx</code>, veľkosť alebo posuň súradnice tvaru) a pozri zmenu v prehliadači.</li>
+    </ol>
+  </div>
+
+  <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="sk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Test loga — Môj projekt&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; display: flex; gap: 24px; padding: 32px; flex-wrap: wrap; }
+    .box { padding: 32px; border-radius: 12px; display: flex; align-items: center; gap: 12px; }
+    .svetly { background: #ffffff; color: #14213d; border: 1px solid #cbd5e1; }
+    .tmavy  { background: #0f172a; color: #ffffff; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="box svetly"&gt;
+    &lt;!-- sem vlož svoje &lt;svg&gt;...&lt;/svg&gt; --&gt;
+    &lt;strong&gt;Názov značky&lt;/strong&gt;
+  &lt;/div&gt;
+  &lt;div class="box tmavy"&gt;
+    &lt;!-- sem vlož to isté &lt;svg&gt;...&lt;/svg&gt; --&gt;
+    &lt;strong&gt;Názov značky&lt;/strong&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <div class="tip">
+    <strong>Tip:</strong> Ak logo na tmavom pozadí zmizne alebo splýva, nájdi v SVG kóde pevnú farbu (napr. <code>stroke="#111"</code>) a manuálne ju prepíš na <code>currentColor</code>.
+  </div>
+</section>
+
+<section id="kontrola">
+  <h2>Kontrolný zoznam na koniec 10_02</h2>
+  <ul class="check">
+    <li>Logo vychádza z môjho <code>positioning.md</code> a vyberal som z 2–3 navrhnutých smerov.</li>
+    <li>V <code>index.html</code> mám čisté vektorové inline <code>&lt;svg&gt;</code> s <code>currentColor</code> (bez bieleho/čierneho štvorca, bez <code>&lt;text&gt;</code>).</li>
+    <li>Logo funguje na svetlom aj tmavom podklade a je čitateľné aj pri <code>24×24 px</code>.</li>
+    <li>Viem ukázať min. <strong>2 manuálne úpravy</strong> v SVG kóde a vysvetliť, čo ktorý tvar kreslí.</li>
+  </ul>
+</section>
+
+</body>
+</html>

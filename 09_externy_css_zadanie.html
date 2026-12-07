@@ -269,33 +269,24 @@
 
 <section id="uvod">
   <h1>Téma 09: Externý <code>styl.css</code> a premenné <code>:root</code></h1>
-  <p>Dnes vylepšíme tvoju galériu z minulej hodiny bez toho, aby sme pokazili odovzdanú prácu. Vytiahneme CSS zo značky <code>&lt;style&gt;</code> do vlastného súboru <code>styl.css</code> a uložíme hlavné farby do <code>:root</code> premenných, aby zmena 1 riadka prefarbila celý projekt naraz.</p>
+  <p>Dnes vylepšíme tvoju galériu z minulej hodiny bez toho, aby sme pokazili odovzdanú prácu. Vytiahneme CSS zo značky <code>&lt;style&gt;</code> do vlastného súboru <code>styl.css</code> a uložíme hlavné farby do <code>:root</code> premenných, aby zmena 1 riadka prefarbila celý web naraz.</p>
 
-  <div class="projekt">
-    <strong>Ako dnes pracujeme</strong>
-    Celú hodinu píšeme kód <strong>ručne vo VS Code bez AI pomocníka</strong>. Cieľom je rozumieť presne tomu, prečo a ako funguje prepojenie <code>&lt;link&gt;</code> a <code>var(--...)</code>.
-  </div>
 </section>
 
 <section id="u1">
   <div class="uloha">
     <div class="uloha-head">
       <span class="badge">Úloha 1</span>
-      <h2>Dokonči <code>08_tema</code> a sprav bezpečnú kópiu <code>09_tema</code></h2>
+      <h2>Sprav kópiu <code>09_tema</code>z posledného webu</h2>
     </div>
-    <p>Skôr než začneš s novým CSS, uisti sa, že máš odovzdanú minulú prácu (<code>08_tema</code>). Nové úpravy robíme v samostatnej kópii priečinka.</p>
-
+    
     <ul class="krok-list">
       <li>
         <span class="krok-num">1</span>
-        <div><strong>Ak ešte nemáš odovzdanú Tému 08:</strong> najskôr ju dokonči, nahraj na GitHub a odovzdaj odkaz cez formulár. Až potom pokračuj ďalším krokom.</div>
-      </li>
-      <li>
-        <span class="krok-num">2</span>
         <div><strong>Skopíruj celý priečinok <code>08_tema</code></strong> vo svojom repozitári a pomenuj kópiu <strong><code>09_tema</code></strong>. Vo vnútri musí ostať aj priečinok <code>obrazky/</code> s obrázkami!</div>
       </li>
       <li>
-        <span class="krok-num">3</span>
+        <span class="krok-num">2</span>
         <div>Otvor <code>09_tema/index.html</code> vo VS Code aj v prehliadači a skontroluj, že stránka vyzerá presne tak ako v <code>08_tema</code>.</div>
       </li>
     </ul>
@@ -306,7 +297,7 @@
     </div>
 
     <div class="hotovo">
-      <strong>Hotovo, keď:</strong>
+      <strong>Vytvorené:</strong>
       <ul>
         <li>v repozitári vedľa seba existujú priečinky <code>08_tema/</code> aj <code>09_tema/</code>,</li>
         <li><code>09_tema/index.html</code> sa v prehliadači zobrazuje aj s obrázkami.</li>
@@ -364,7 +355,7 @@
     </details>
 
     <div class="hotovo">
-      <strong>Hotovo, keď:</strong>
+      <strong>Vytvorené:</strong>
       <ul>
         <li>v <code>09_tema/index.html</code> nie je žiadna značka <code>&lt;style&gt;</code>, iba <code>&lt;link rel="stylesheet" href="styl.css"&gt;</code>,</li>
         <li>v <code>09_tema/styl.css</code> sú všetky CSS pravidlá (bez značiek <code>&lt;style&gt;</code>),</li>
@@ -429,7 +420,10 @@
 
     <div class="tip">
       <strong>Pripomenutie znakov pred selektorom</strong>
-      Bez znaku = HTML značka (<code>body</code>, <code>nav</code>, <code>a</code>, <code>h1</code>, <code>h2</code>), bodka <code>.</code> = trieda <code>class</code> (<code>.karta</code>), mriežka <code>#</code> = jedinečné <code>id</code> (<code>#galeria</code>, <code>#fakty</code>). Podrobne pozri v sekcii <a href="#tahak">Rýchly ťahák</a> dole.
+      Bez znaku = HTML značka (<code>body</code>, <code>nav</code>, <code>a</code>, <code>h1</code>, <code>h2</code>), <br>
+      bodka <code>.</code> = trieda <code>class</code> (<code>.karta</code>), <br>
+      mriežka <code>#</code> = jedinečné <code>id</code> (<code>#galeria</code>, <code>#fakty</code>). <br>
+      Podrobne pozri v sekcii <a href="#tahak">Rýchly ťahák</a> dole.
     </div>
 
     <ul class="krok-list">
@@ -449,7 +443,7 @@
     </div>
 
     <div class="hotovo">
-      <strong>Hotovo, keď:</strong>
+      <strong>Vytvorené:</strong>
       <ul>
         <li>na začiatku <code>styl.css</code> máš blok <code>:root</code> s minimálne 4–5 premennými (<code>--pozadie</code>, <code>--povrch</code>, <code>--text</code>, <code>--akcent</code>, prípadne <code>--ciara</code>),</li>
         <li>ostatné pravidlá v <code>styl.css</code> používajú <code>var(--...)</code>,</li>
@@ -499,7 +493,7 @@
     <h2>Nahranie na GitHub a kontrola cache</h2>
     <p>Keď máš všetko hotové a vyskúšané lokálne, zverejni svoju novú verziu <code>09_tema/</code> na GitHub Pages:</p>
     <ol>
-      <li>Vo VS Code v záložke <strong>Source Control</strong> (alebo cez terminál) sprav commit a <strong>Sync / Push</strong> zmien na GitHub.</li>
+      <li>Nahraj stránku na github.</li>
       <li>Počkaj cca 1 minútu a otvor svoju adresu na GitHub Pages s koncovkou <code>/09_tema/</code>.</li>
       <li>Ak nevidíš nové farby zo <code>styl.css</code>, stlač v prehliadači <strong><code>Ctrl + F5</code></strong> (tvrdé obnovenie bez starej cache).</li>
     </ol>
@@ -539,7 +533,7 @@
 
   <div class="tip">
     <strong>Pozor na dve rôzne <code>#</code></strong>
-    Pred menom pravidla (<code>#fakty { ... }</code>) znamená <code>#</code> <strong>ID selektor</strong>; za dvojbodkou vo farbe (<code>#1f3b57</code>) znamená <code>#</code> <strong>hex kód farby</strong>.
+    Pred menom pravidla (<code>#fakty { ... }</code>) znamená <code>#</code> <b>ID selektor</b>; za dvojbodkou vo farbe (<code>#1f3b57</code>) znamená <code>#</code> <b>hex kód farby</b>.
   </div>
 
   <h3>2. Externý CSS a premenné <code>:root</code></h3>
